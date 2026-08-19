@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cube — Puzzle Game</title>
+<meta name="description" content="The Cube is a 100-level twisting puzzle game for mobile. Official page, support and privacy policy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12002B;
+    --deep:#1E0043;
+    --panel:#2A0059;
+    --violet:#7D3BEE;
+    --mist:rgba(255,255,255,.72);
+    --faint:rgba(255,255,255,.42);
+    --line:rgba(255,255,255,.14);
+
+    --f-white:#F2F2F2;
+    --f-red:#E23B3B;
+    --f-green:#2FBF5B;
+    --f-blue:#2D6BE8;
+    --f-orange:#F08A24;
+    --f-yellow:#F5C518;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    background:var(--ink);
+    color:#fff;
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+
+  /* ---------- spectrum rule: the six faces ---------- */
+  .spectrum{display:flex;height:4px;width:100%}
+  .spectrum span{flex:1}
+  .spectrum span:nth-child(1){background:var(--f-white)}
+  .spectrum span:nth-child(2){background:var(--f-red)}
+  .spectrum span:nth-child(3){background:var(--f-green)}
+  .spectrum span:nth-child(4){background:var(--f-blue)}
+  .spectrum span:nth-child(5){background:var(--f-orange)}
+  .spectrum span:nth-child(6){background:var(--f-yellow)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:radial-gradient(120% 90% at 50% 0%,var(--panel) 0%,var(--deep) 55%,var(--ink) 100%);
+    padding:72px 0 64px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+  }
+
+  .stage{perspective:900px;height:210px;display:flex;align-items:center;justify-content:center;margin-bottom:38px}
+
+  .cube{
+    width:120px;height:120px;
+    position:relative;
+    transform-style:preserve-3d;
+    animation:spin 22s linear infinite;
+  }
+  @keyframes spin{
+    from{transform:rotateX(-24deg) rotateY(0deg)}
+    to{transform:rotateX(-24deg) rotateY(360deg)}
+  }
+
+  .face{
+    position:absolute;width:120px;height:120px;
+    border-radius:8px;
+    background-image:
+      linear-gradient(to right,rgba(0,0,0,.85) 4px,transparent 4px,transparent calc(33.33% - 2px),rgba(0,0,0,.85) calc(33.33% - 2px),rgba(0,0,0,.85) calc(33.33% + 2px),transparent calc(33.33% + 2px),transparent calc(66.66% - 2px),rgba(0,0,0,.85) calc(66.66% - 2px),rgba(0,0,0,.85) calc(66.66% + 2px),transparent calc(66.66% + 2px),transparent calc(100% - 4px),rgba(0,0,0,.85) calc(100% - 4px)),
+      linear-gradient(to bottom,rgba(0,0,0,.85) 4px,transparent 4px,transparent calc(33.33% - 2px),rgba(0,0,0,.85) calc(33.33% - 2px),rgba(0,0,0,.85) calc(33.33% + 2px),transparent calc(33.33% + 2px),transparent calc(66.66% - 2px),rgba(0,0,0,.85) calc(66.66% - 2px),rgba(0,0,0,.85) calc(66.66% + 2px),transparent calc(66.66% + 2px),transparent calc(100% - 4px),rgba(0,0,0,.85) calc(100% - 4px));
+  }
+  .f1{background-color:var(--f-red);transform:translateZ(60px)}
+  .f2{background-color:var(--f-orange);transform:rotateY(180deg) translateZ(60px)}
+  .f3{background-color:var(--f-blue);transform:rotateY(90deg) translateZ(60px)}
+  .f4{background-color:var(--f-green);transform:rotateY(-90deg) translateZ(60px)}
+  .f5{background-color:var(--f-white);transform:rotateX(90deg) translateZ(60px)}
+  .f6{background-color:var(--f-yellow);transform:rotateX(-90deg) translateZ(60px)}
+
+  h1{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:clamp(2.6rem,9vw,4rem);
+    font-weight:700;
+    letter-spacing:-.03em;
+    line-height:1;
+  }
+  .tagline{color:var(--mist);margin-top:16px;font-size:1.05rem}
+  .status{
+    display:inline-block;margin-top:26px;
+    font-family:"Space Grotesk",sans-serif;
+    font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--faint);
+    border:1px solid var(--line);border-radius:999px;
+    padding:7px 18px;
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:60px 0;border-bottom:1px solid var(--line)}
+
+  h2{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:1.7rem;font-weight:700;letter-spacing:-.02em;
+    margin-bottom:8px;
+  }
+  .eyebrow{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--violet);margin-bottom:14px;
+  }
+  h3{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:1.05rem;font-weight:500;
+    margin:34px 0 8px;
+    display:flex;align-items:center;gap:11px;
+  }
+  h3::before{content:"";width:11px;height:11px;border-radius:3px;flex:none}
+  h3.m-red::before{background:var(--f-red)}
+  h3.m-green::before{background:var(--f-green)}
+  h3.m-blue::before{background:var(--f-blue)}
+  h3.m-orange::before{background:var(--f-orange)}
+  h3.m-yellow::before{background:var(--f-yellow)}
+  h3.m-white::before{background:var(--f-white)}
+
+  p{color:var(--mist);margin-bottom:14px}
+  ul{color:var(--mist);margin:0 0 14px 20px}
+  li{margin-bottom:7px}
+  strong{color:#fff;font-weight:500}
+
+  a{color:#C4A6FF;text-decoration:none;border-bottom:1px solid rgba(196,166,255,.35)}
+  a:hover{border-bottom-color:#C4A6FF}
+  a:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:2px}
+
+  .date{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:.8rem;color:var(--faint);
+    margin-top:6px;
+  }
+
+  .mail{
+    display:inline-block;margin-top:10px;
+    font-family:"Space Grotesk",sans-serif;font-size:1.15rem;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px 22px;
+  }
+
+  footer{padding:40px 0 56px;text-align:center;color:var(--faint);font-size:.85rem}
+
+  @media (prefers-reduced-motion:reduce){
+    .cube{animation:none;transform:rotateX(-24deg) rotateY(-38deg)}
+  }
+  @media (max-width:520px){
+    .hero{padding:52px 0 48px}
+    section{padding:46px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="spectrum"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="stage" aria-hidden="true">
+      <div class="cube">
+        <div class="face f1"></div><div class="face f2"></div><div class="face f3"></div>
+        <div class="face f4"></div><div class="face f5"></div><div class="face f6"></div>
+      </div>
+    </div>
+    <h1>The Cube</h1>
+    <p class="tagline">A twisting puzzle in 100 levels. Scramble, solve, repeat.</p>
+    <p class="status">In development</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2>What the game is</h2>
+    <p>The Cube is a mobile puzzle game built around a 3×3 twisting cube. Each level starts from a scrambled state and asks you to return every face to a single colour. Level 1 is two moves away. The levels after it are not.</p>
+    <p>The game includes a hint system that walks you back toward the solution one move at a time, progress that is saved on your device, and an optional store for removing ads.</p>
+    <p>The Cube is being developed for iOS and has not been released yet.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Privacy</p>
+    <h2>Privacy policy</h2>
+    <p class="date">Last updated: 19 August 2026</p>
+
+    <h3 class="m-green">What we collect</h3>
+    <p>The Cube does not ask you to create an account, and it does not collect your name, email address, phone number or location. There is no login and no profile.</p>
+
+    <h3 class="m-white">What stays on your device</h3>
+    <p>Your progress and preferences are stored locally on your phone using the operating system's standard storage. This includes:</p>
+    <ul>
+      <li>Which levels you have unlocked and completed</li>
+      <li>Sound, music and vibration settings</li>
+      <li>The number of hints you have left</li>
+      <li>Whether you have purchased ad removal</li>
+    </ul>
+    <p>None of this is sent to us. Deleting the app removes it.</p>
+
+    <h3 class="m-orange">Advertising</h3>
+    <p>The Cube shows ads through <strong>Unity Ads</strong>, a service operated by Unity Technologies. To serve ads, Unity may collect technical information such as your device model, operating system version, advertising identifier, IP address and how you interact with the ads shown.</p>
+    <p>This data is handled by Unity under their own policy, which you can read at <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noopener">unity.com/legal/game-player-and-app-user-privacy-policy</a>.</p>
+    <p>On iOS, the game asks for your permission before any tracking takes place. If you decline, you will still see ads, but they will not be personalised. You can change this at any time in <strong>Settings → Privacy &amp; Security → Tracking</strong>.</p>
+    <p>Purchasing ad removal in the game stops ads from being shown.</p>
+
+    <h3 class="m-blue">Purchases</h3>
+    <p>In-app purchases are processed entirely by the App Store. Payment details are handled by Apple and are never visible to us. We receive only confirmation that a purchase completed, so the game can unlock what you bought.</p>
+
+    <h3 class="m-yellow">Children</h3>
+    <p>The Cube is not directed at children under 13, and we do not knowingly collect information from them. If you believe a child has provided information through the game, contact us and we will remove it.</p>
+
+    <h3 class="m-red">Your choices</h3>
+    <p>You can reset your advertising identifier or disable tracking in your device settings at any time. To ask a question about your data or request its deletion, email us using the address below.</p>
+
+    <h3 class="m-green">Changes</h3>
+    <p>If this policy changes, the updated version will be posted on this page with a new date at the top. Significant changes will also be noted in the app's release notes.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Support</p>
+    <h2>Get in touch</h2>
+    <p>Found a bug, stuck on a level, or have a question about your data? Email us and we will reply.</p>
+    <p><a class="mail" href="mailto:amjad.ahmed.amja@gmail.com">amjad.ahmed.amja@gmail.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>The Cube — published by Amjad</p>
+  </div>
+</footer>
+
+</body>
+</html>
